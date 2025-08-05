@@ -67,14 +67,12 @@ st.dataframe(df_final.reset_index(drop=True), use_container_width=True)
 st.subheader("📈 Média diária de produtividade por scanner")
 
 # Carregar os dados brutos para essa análise
-# <-- Substitua com seu arquivo original
-df_bruto = pd.read_csv("ProducaoDigitalizacao.csv")
 
 # Garantir que 'qtd_folhas' seja numérico
-df_bruto['qtd_folhas'] = pd.to_numeric(df_bruto['qtd_folhas'], errors='coerce')
+df['qtd_folhas'] = pd.to_numeric(df['qtd_folhas'], errors='coerce')
 
 # Agrupar por scanner e data, somando folhas do dia
-df_dia = df_bruto.groupby(['cod_scanner', 'dt_captura'])[
+df_dia = df.groupby(['cod_scanner', 'dt_captura'])[
     'qtd_folhas'].sum().reset_index()
 
 # Calcular a média diária por scanner
